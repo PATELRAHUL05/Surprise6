@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Queen Hetu ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--primary:#ff4d6d;
+--bg:#fff0f3;
+--dark:#590d22;
+}
+
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:var(--bg);
+text-align:center;
+color:var(--dark);
+overflow-x:hidden;
+}
+
+/* INTRO */
+#intro-overlay{
+position:fixed;
+inset:0;
+background:white;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+z-index:999;
+cursor:pointer;
+transition:opacity 1s;
+}
+
+.intro-text h1{
+font-family:'Dancing Script',cursive;
+font-size:3.5rem;
+color:var(--primary);
+margin:0;
+}
+
+.intro-text p{
+font-size:1.5rem;
+font-weight:600;
+color:#ff85a1;
+}
+
+.tap-hint{
+margin-top:20px;
+font-size:.9rem;
+color:#999;
+animation:blink 1.5s infinite;
+}
+
+/* PAGES */
+.page{
+display:none;
+min-height:100vh;
+padding:20px;
+box-sizing:border-box;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+animation:fadeIn .8s;
+}
+
+.active{display:flex;}
+
+.container{
+background:white;
+padding:30px;
+border-radius:25px;
+max-width:450px;
+width:90%;
+box-shadow:0 15px 35px rgba(255,77,109,.2);
+}
+
+h1{
+font-family:'Dancing Script',cursive;
+color:var(--primary);
+font-size:2.2rem;
+}
+
+p{font-size:1.1rem;line-height:1.6;}
+
+.gif{
+width:220px;
+border-radius:15px;
+margin:20px 0;
+}
+
+/* BUTTONS */
+.btn-group{position:relative;height:80px;margin-top:20px;}
+.btn{
+padding:12px 30px;
+font-size:16px;
+font-weight:600;
+border:none;
+border-radius:50px;
+cursor:pointer;
+}
+
+#yesBtn{
+background:var(--primary);
+color:white;
+position:absolute;
+left:15%;
+}
+
+#noBtn{
+background:#adb5bd;
+color:white;
+position:absolute;
+right:15%;
+}
+
+.btn-next{
+background:var(--primary);
+color:white;
+margin-top:20px;
+}
+
+/* HEARTS */
+.heart{
+position:fixed;
+font-size:20px;
+color:var(--primary);
+animation:float 4s linear infinite;
+z-index:-1;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh) scale(0);opacity:1;}
+100%{transform:translateY(-10vh) scale(1.5);opacity:0;}
+}
+
+@keyframes fadeIn{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+@keyframes blink{
+0%,100%{opacity:1;}
+50%{opacity:.3;}
+}
+</style>
+</head>
+<body>
+
+<!-- SONG -->
+<audio id="bgSong" preload="auto">
+<source src="tere-bin.mp3" type="audio/mpeg">
+</audio>
+
+<!-- INTRO -->
+<div id="intro-overlay" onclick="startSurprise()">
+<div class="intro-text">
+<h1>My Dear Hetu</h1>
+<p>I Love You Baby ❤️</p>
+<div class="tap-hint">Tap anywhere to enter your surprise</div>
+</div>
+</div>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+<div class="container">
+<div style="font-size:80px;">💖💘💝</div>
+<h1 id="question">Will you be my Valentine? ❤️</h1>
+
+<div id="buttons" class="btn-group">
+<button id="yesBtn" class="btn" onclick="sayYes()">Yes!</button>
+<button id="noBtn" class="btn" onmouseover="moveNoButton()">No</button>
+</div>
+
+<div id="nextArea" style="display:none;">
+<p>I knew you would say yes 😍</p>
+<button class="btn btn-next" onclick="showPage('page2')">Read My Message 💌</button>
+</div>
+</div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+<div class="container">
+<h1>To My Favorite Person 🌹</h1>
+<p>
+Hetu, you are my smile, my peace,
+my everything. Life feels magical with you.
+</p>
+<img src="https://media.giphy.com/media/MDJ9Ibh3vUzqa09wzS/giphy.gif" class="gif">
+<button class="btn btn-next" onclick="showPage('page3')">One More Thing ✨</button>
+</div>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+<div class="container">
+<h1>A Special Promise 💍</h1>
+<p>
+I promise to choose you every day,
+today, tomorrow and forever.
+</p>
+<h2 style="font-family:Dancing Script;color:#ff4d6d;font-size:2.5rem;">
+Forever & Always ❤️
+</h2>
+<img src="https://media.giphy.com/media/l41lTfuxV5l920M5a/giphy.gif" class="gif">
+<p style="font-size:.8rem;color:#aaa;">Created for Hetu with Love</p>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+<script>
+function startSurprise(){
+document.getElementById('intro-overlay').style.opacity='0';
+setTimeout(()=>{document.getElementById('intro-overlay').style.display='none';},1000);
+
+const song=document.getElementById('bgSong');
+song.currentTime=35; // 🔥 main line start
+song.volume=0.6;
+song.play();
+
+createHearts();
+}
+
+function showPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+if(id==='page3') finalConfetti();
+}
+
+function sayYes(){
+document.getElementById('buttons').style.display='none';
+document.getElementById('nextArea').style.display='block';
+document.getElementById('question').innerText="Best Day Ever 😍";
+confetti({particleCount:150,spread:70,origin:{y:.6}});
+}
+
+function moveNoButton(){
+const btn=document.getElementById('noBtn');
+btn.style.position='fixed';
+btn.style.left=Math.random()*(window.innerWidth-100)+'px';
+btn.style.top=Math.random()*(window.innerHeight-100)+'px';
+}
+
+function finalConfetti(){
+const end=Date.now()+3000;
+(function frame(){
+confetti({particleCount:2,angle:60,spread:55,origin:{x:0}});
+confetti({particleCount:2,angle:120,spread:55,origin:{x:1}});
+if(Date.now()<end)requestAnimationFrame(frame);
+})();
+}
+
+function createHearts(){
+setInterval(()=>{
+const h=document.createElement('div');
+h.innerHTML='❤️';
+h.className='heart';
+h.style.left=Math.random()*100+'vw';
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),4000);
+},600);
+}
+</script>
+
+</body>
+</html>
